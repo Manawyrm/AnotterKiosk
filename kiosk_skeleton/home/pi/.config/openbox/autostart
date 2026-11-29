@@ -90,6 +90,12 @@ else
     CHROME_LOW_END_FLAGS="--disable-low-end-device-mode"
 fi
 
+SCALING=$(get-ini /boot/firmware/kioskbrowser.ini browser scaling_factor)
+if [ -n "${SCALING}" ]
+then
+    CHROME_SCALING_FLAGS="--force-device-scale-factor=${SCALING}"
+fi
+
 # enable/disable "disk" caching (ram disk in our case)
 DISABLE_CACHE=$(get-ini /boot/firmware/kioskbrowser.ini browser disable_cache)
 if [ "${DISABLE_CACHE}" -eq 1 ]
@@ -124,6 +130,7 @@ chromium --start-fullscreen \
 		 ${CHROME_GPU_FLAGS} \
 		 ${CHROME_LOW_END_FLAGS} \
 		 ${CHROME_CACHE_FLAGS} \
+		 ${CHROME_SCALING_FLAGS} \
 		 ${URL} &
 
 # if a cache clearing interval is specified, launch the cache-clear-timer (while true, sleep, rm -rf)
